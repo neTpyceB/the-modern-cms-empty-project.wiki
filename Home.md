@@ -134,6 +134,18 @@ $client->setLastUpdate(NOW);
 Также можно сделать поле $translation_fields для работы с мультиязычными полями.
 Поиск одной записи ::findOneEntityByCriteria() или ::findOneEntityById()
 
+Мердж двух репозиториев (in SQL: LEFT/INNER/etc.. JOIN)
+
+$product = new ProductEntityRepository();
+$product->addSimpleSelectFields(['id', 'name', 'price']); // Поля из SQL таблицы Продуктов
+
+$product_category = new ProductCategoryEntityRepository();
+$product_category->addSimpleSelectFields(['title']); // Поля из SQL таблицы Категорий продуктов
+
+$product->mergeWithCollection($product_category, 'category_id', 'id', 'LEFT');
+category_id // Поле(id категории) из SQL таблицы Продуктов
+id // Поле(id категории) из SQL таблицы Категорий продуктов
+LEFT // LEFT,INNER,etc..
 
 
 ### Modules ###
