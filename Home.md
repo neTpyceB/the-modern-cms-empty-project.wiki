@@ -146,7 +146,7 @@ category_id // Поле(id категории) из SQL таблицы Прод�
 id // Поле(id категории) из SQL таблицы Категорий продуктов<br>
 LEFT // LEFT,INNER,OUTER etc..
 <br><br>
-$products = $product->getAsArrayOfObjects(); // Массив обьектов продуктов с категорией
+$products = $product->getAsArrayOfObjects(); // Массив обьектов продуктов с названием категории
 
 
 ### Modules ###
