@@ -136,7 +136,7 @@ $client->setLastUpdate(NOW);
 
 Мердж двух репозиториев (in SQL: LEFT/INNER/etc.. JOIN)
 
-$product = new ProductEntityRepository();
+$product = new ProductEntityRepository();<br>
 $product->addSimpleSelectFields(['id', 'name', 'price']); // Поля из SQL таблицы Продуктов
 
 $product_category = new ProductCategoryEntityRepository();
