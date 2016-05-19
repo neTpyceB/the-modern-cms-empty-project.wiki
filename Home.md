@@ -145,7 +145,7 @@ $product->mergeWithCollection($product_category, 'category_id', 'id', 'LEFT');<b
 category_id // Поле(id категории) из SQL таблицы Продуктов<br>
 id // Поле(id категории) из SQL таблицы Категорий продуктов<br>
 LEFT // LEFT,INNER,OUTER etc..
-<br>
+<br><br>
 $products = $product->getAsArrayOfObjects(); // Массив обьектов продуктов с категорией
 
 
