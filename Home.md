@@ -140,11 +140,12 @@ $client->setLastUpdate(NOW);
 Поиск одной записи ::findOneEntityByCriteria() или ::findOneEntityById()
 
 Мердж двух репозиториев (LEFT JOIN)<br>
-$product = new ProductEntityRepository();<br>
-$product->addSimpleSelectFields(['id', 'title', 'description', 'price']); // Поля из SQL таблицы Продуктов<br>
 <br>
 $product_category = new ProductCategoryEntityRepository();<br>
-$product_category->addSimpleSelectFields(['name']); // Поля из SQL таблицы Категорий продуктов<br>
+$product_category->addSimpleSelectFields(['id', 'name']); // Поля из SQL таблицы Категорий продуктов<br>
+<br>
+$product = new ProductEntityRepository();<br>
+$product->addSimpleSelectFields(['id', 'title', 'description', 'price']); // Поля из SQL таблицы Продуктов<br>
 <br>
 $product->mergeWithCollection($product_category, 'category_id', 'id', 'LEFT');<br>
 category_id // Поле(id категории) из SQL таблицы Продуктов<br>
