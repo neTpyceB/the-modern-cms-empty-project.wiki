@@ -3,9 +3,10 @@
 
 **Метод** 
 
+`function w($k, $lng = LNG, $replaces = [], $default = '');`
+
 Метод для отображение мультиязычных слов. Слова можно перевести в админ панеле, в разеделе "Structure > Words", предварительно нужно создать языки для сайта, в разделе "Structure > Languages"
 
-`function w($k, $lng = LNG, $replaces = [], $default = '');`
 
 Где:
 * $k - Лейбл перевода,
