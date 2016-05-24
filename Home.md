@@ -140,7 +140,6 @@ $client->setLastUpdate(NOW);
 Поиск одной записи ::findOneEntityByCriteria() или ::findOneEntityById()
 
 Мердж двух репозиториев (LEFT JOIN):<br>
-<br>
 $product_category = new ProductCategoryEntityRepository();<br>
 $product_category->addSimpleSelectFields(['id', 'name']); // Поля из SQL таблицы Категорий продуктов<br>
 <br>
@@ -166,7 +165,7 @@ $product->setWherePrice(5.99); // все записи где `price` = 5.99<br>
 $product->addWhereFieldAsString('`price` > "5.99" AND `price` < "10.25"') // SQL WHERE условие<br>
 или<br>
 $product->addWhereFieldIn('price', array(5.99, 6.99, 7.99)) // все записи где `price` = 5.99 или 6.99 или 7.99<br>
-$products = $product->getAsArrayOfObjects();<br>
+$products = $product->getAsArrayOfObjects();
 
 
 
