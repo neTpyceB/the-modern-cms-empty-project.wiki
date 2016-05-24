@@ -155,18 +155,18 @@ LEFT // LEFT,INNER,OUTER etc..
 $products = $product->getAsArrayOfObjects(); // Массив обьектов продуктов с названием категории
 
 
-Фильтрация репозитория:
-$product = new ProductEntityRepository();
-$product->setWhereCategoryId(1); // все записи где `category_id` = 1
-или
-$product->setWhereTitle('название продукта'); // все записи где `title` = 'название продукта'
-или
-$product->setWherePrice(5.99); // все записи где `price` = 5.99
-или
-$product->addWhereFieldAsString('`price` > "5.99" AND `price` < "10.25"') // SQL WHERE условие
-или
-$product->addWhereFieldIn('price', array(5.99, 6.99, 7.99)) // все записи где `price` = 5.99 или 6.99 или 7.99
-$products = $product->getAsArrayOfObjects();
+Фильтрация репозитория:<br>
+$product = new ProductEntityRepository();<br>
+$product->setWhereCategoryId(1); // все записи где `category_id` = 1<br>
+или<br>
+$product->setWhereTitle('название продукта'); // все записи где `title` = 'название продукта'<br>
+или<br>
+$product->setWherePrice(5.99); // все записи где `price` = 5.99<br>
+или<br>
+$product->addWhereFieldAsString('`price` > "5.99" AND `price` < "10.25"') // SQL WHERE условие<br>
+или<br>
+$product->addWhereFieldIn('price', array(5.99, 6.99, 7.99)) // все записи где `price` = 5.99 или 6.99 или 7.99<br>
+$products = $product->getAsArrayOfObjects();<br>
 
 
 
