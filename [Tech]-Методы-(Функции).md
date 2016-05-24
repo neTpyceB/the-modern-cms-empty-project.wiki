@@ -1,7 +1,7 @@
 Посмотреть ниже описаные методы можно в файле - `/vendor/neTpyceB/TMCms/src/Boot.php`
 
 
-**Метод** 
+**Метод w();** 
 
 `function w($k, $lng = LNG, $replaces = [], $default = '');`
 
@@ -19,3 +19,18 @@
 `<?php $replaces = ['count' => 3]; ?>`
 
 `<?= w('you_have_new_messages', LNG, $replaces, 'Вам пришло {%count%} новых писем'); ?>`
+
+**Метод dump();** 
+
+`function dump($data, $serialize = 0, $clean = 1)
+
+Реализует дамп элементов, php альтернатива для понимания - ```die();```
+
+Где:
+* $data - любые данные, включая массив
+* $serialize - Сериализует данные
+* $clean - если $clean == 1, то ` dump() ` прекращает работу дальнейшего кода (как `die()`) 
+
+**Пример**
+
+`<?php dump($replaces); ?>`
