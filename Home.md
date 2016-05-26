@@ -168,7 +168,7 @@ $product->addWhereFieldIn('price', array(5.99, 6.99, 7.99)) // все запис
 $products = $product->getAsArrayOfObjects();
 
 
-<strong>постраничный вывод данных репозитория:</strong><br>
+<strong>Постраничный вывод данных репозитория:</strong><br>
 $per_page = 5; // По 5 записей на странице
 $page = 3; // Текущая страница 3
 $offset = $per_page * ($page - 1); // Выбераем 5 записей начиная с позиции 10
