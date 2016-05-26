@@ -168,6 +168,26 @@ $product->addWhereFieldIn('price', array(5.99, 6.99, 7.99)) // все запис
 $products = $product->getAsArrayOfObjects();
 
 
+<strong>постраничный вывод данных репозитория:</strong><br>
+$per_page = 5; // По 5 записей на странице
+$page = 3; // Текущая страница 3
+$offset = $per_page * ($page - 1); // Выбераем 5 записей начиная с позиции 10
+
+$product = new ProductEntityRepository();<br>
+$product->addSimpleSelectFields(['id', 'title', 'description', 'price']); // Поля из SQL таблицы Продуктов<br>
+$product->setLimit($per_page);<br>
+$product->setOffset($offset);<br>
+$product->setGenerateOutputWithIterator(false);<br>
+<br>
+$product->setWhereCategoryId(1); // Все записи где category_id = 1
+<br>
+$product->setRequireCountRowsWithoutLimits(true);<br>
+<br>
+$products = $product->getAsArrayOfObjects(); // Текущие 5 записей из базы
+<br>
+$products_total = $product->getTotalSelectedRowsWithoutLimit(); // Количество всех записей в базе
+
+
 
 ### Modules ###
 
