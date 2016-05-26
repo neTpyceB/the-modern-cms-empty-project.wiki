@@ -170,13 +170,18 @@ $products = $product->getAsArrayOfObjects();
 
 <strong>Постраничный вывод данных репозитория:</strong><br>
 $per_page = 5; // По 5 записей на странице
+<br>
 $page = 3; // Текущая страница 3
+<br>
 $offset = $per_page * ($page - 1); // Выбераем 5 записей начиная с позиции 10
 
 $product = new ProductEntityRepository();<br>
-$product->addSimpleSelectFields(['id', 'title', 'description', 'price']); // Поля из SQL таблицы Продуктов<br>
-$product->setLimit($per_page);<br>
-$product->setOffset($offset);<br>
+$product->addSimpleSelectFields(['id', 'title', 'description', 'price']); // Поля из SQL таблицы Продуктов
+<br>
+$product->setLimit($per_page);
+<br>
+$product->setOffset($offset);
+<br>
 $product->setGenerateOutputWithIterator(false);<br>
 <br>
 $product->setWhereCategoryId(1); // Все записи где category_id = 1
